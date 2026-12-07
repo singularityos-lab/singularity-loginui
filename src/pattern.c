@@ -67,6 +67,16 @@ bool loginui_pattern_press(LoginUiPattern *p, double x, double y) {
     return true;
 }
 
+void loginui_pattern_arm(LoginUiPattern *p, double x, double y) {
+    p->n = 0;
+    p->error = false;
+    p->tracking = true;
+    p->finger_x = x;
+    p->finger_y = y;
+    int node = node_at(p, x, y);
+    if (node >= 0) add(p, node);
+}
+
 bool loginui_pattern_motion(LoginUiPattern *p, double x, double y) {
     if (!p->tracking) return false;
     p->finger_x = x;

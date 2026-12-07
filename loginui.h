@@ -144,6 +144,7 @@ void loginui_pattern_render(cairo_t *cr, LoginUiPattern *p, const char *fallback
                             double x, double y, double w);
 bool loginui_pattern_press(LoginUiPattern *p, double x, double y);
 bool loginui_pattern_motion(LoginUiPattern *p, double x, double y);
+void loginui_pattern_arm(LoginUiPattern *p, double x, double y);
 size_t loginui_pattern_release(LoginUiPattern *p, char *out, size_t size);
 bool loginui_pattern_link_at(const LoginUiPattern *p, double x, double y);
 
