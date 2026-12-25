@@ -21,5 +21,7 @@ void lui_draw_fit(cairo_t *cr, const char *desc, const char *text,
                   double x, double middle, double width, LoginUiColor color);
 void lui_caret_hide(void);
 bool lui_caret_show(int dots);
+bool lui_high_contrast(void);
+bool lui_access_reduced_motion(void);
 
 #endif

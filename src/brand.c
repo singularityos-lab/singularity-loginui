@@ -62,6 +62,7 @@ GSettingsSchema *lui_desktop_schema(void) {
 bool loginui_reduced_motion(void) {
     const char *forced = getenv("SINGULARITY_REDUCE_MOTION");
     if (forced && forced[0]) return forced[0] == '1';
+    if (lui_access_reduced_motion()) return true;
     GSettingsSchema *schema = lui_desktop_schema();
     if (!schema) return false;
     bool reduced = false;

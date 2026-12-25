@@ -109,10 +109,12 @@ const LoginUiStyle *loginui_style(void) {
     static LoginUiColor last;
     static double last_tint;
     static bool ready;
+    static bool last_contrast;
     LoginUiColor picked = accent_color();
     double tint = window_tint();
-    if (ready && tint == last_tint && picked.r == last.r && picked.g == last.g && picked.b == last.b) return &s;
+    if (ready && lui_high_contrast() == last_contrast && tint == last_tint && picked.r == last.r && picked.g == last.g && picked.b == last.b) return &s;
     last_tint = tint;
+    last_contrast = lui_high_contrast();
     ready = true;
     last = picked;
 
@@ -133,6 +135,18 @@ const LoginUiStyle *loginui_style(void) {
     s.key = alpha(key, 0.10);
     s.key_special = alpha(accent, 0.16);
     s.key_pressed = alpha(accent, 0.35);
+    if (last_contrast) {
+        s.accent = white;
+        s.accent_fg = black;
+        s.dim = white;
+        parse_hex("#ff9c9c", &s.error);
+        s.surface = s.card = s.field = black;
+        s.border = s.panel_border = white;
+        parse_hex("#ffd800", &s.focus);
+        s.key = alpha(white, 0.16);
+        s.key_special = alpha(white, 0.28);
+        s.key_pressed = alpha(white, 0.5);
+    }
     return &s;
 }
 

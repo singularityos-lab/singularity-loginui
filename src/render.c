@@ -10,6 +10,7 @@ bool loginui_compact(int width, int height) {
 #define CARD_RADIUS 20.0
 #define CARD_GAP 16.0
 #define CARD_W 360.0
+#define KEYPAD_W 760.0
 #define STATUS_GAP 10.0
 #define FIELD_RADIUS 8.0
 #define FIELD_INSET 12.0
@@ -68,7 +69,7 @@ static void draw_field(cairo_t *cr, const LoginUiState *st, double x, double y, 
     loginui_set_color(cr, s->field);
     cairo_fill(cr);
     lui_rounded_rect(cr, x + 1, y + 1, w - 2, h - 2, FIELD_RADIUS - 1);
-    loginui_set_color(cr, st->status_error ? s->error : s->focus);
+    loginui_set_color(cr, st->status_error ? s->error : st->field_unfocused ? s->border : s->focus);
     cairo_set_line_width(cr, 2);
     cairo_stroke(cr);
 
@@ -91,7 +92,7 @@ static void draw_field(cairo_t *cr, const LoginUiState *st, double x, double y, 
         cairo_arc(cr, dx, middle, DOT_R, 0, 2 * M_PI);
     }
     cairo_fill(cr);
-    if (lui_caret_show(dots)) {
+    if (!st->field_unfocused && lui_caret_show(dots)) {
         cairo_rectangle(cr, start + dots * DOT_STEP, middle - CARET_H / 2.0, CARET_W, CARET_H);
         loginui_set_color(cr, s->accent);
         cairo_fill(cr);
@@ -235,6 +236,7 @@ void loginui_render(cairo_t *cr, const LoginUiState *st,
     lui_caret_hide();
     double veil = SCRIM * (1.0 - CLAMP(st->sharpness, 0.0, 1.0)) * (1.0 - CLAMP(st->content_fade, 0.0, 1.0));
     if (loginui_compact(st->width, st->height)) veil *= 1.0 - CLAMP(st->cover, 0.0, 1.0);
+    if (lui_high_contrast()) veil = 0.85 * (1.0 - CLAMP(st->content_fade, 0.0, 1.0));
     if (veil > 0.0) {
         cairo_set_source_rgba(cr, 0, 0, 0, veil);
         cairo_paint(cr);
@@ -263,9 +265,10 @@ void loginui_render(cairo_t *cr, const LoginUiState *st,
         double group_x = (w - group_w) / 2.0;
         double clock_right = group_x + clock_w;
         double card_x = group_x + clock_w + gap;
+        double keypad_h = st->keypad ? loginui_keypad_height(st->keypad) + 24 : 0;
         double pattern_h = st->pattern ? loginui_pattern_height(m.w) + 16 : 0;
         double grown = st->pattern && m.status_h > 0 ? m.status_h + STATUS_GAP : 0;
-        double card_y = (h - (m.h - grown) - pattern_h) / 2.0 - grown;
+        double card_y = (h - keypad_h - (m.h - grown) - pattern_h) / 2.0 - grown;
 
         if (card_x_out) *card_x_out = card_x;
         if (card_y_out) *card_y_out = card_y;
@@ -273,7 +276,7 @@ void loginui_render(cairo_t *cr, const LoginUiState *st,
         if (card_h_out) *card_h_out = m.h + pattern_h;
 
         double clock_block_h = th + 6 + dh;
-        double clock_y = (h - clock_block_h) / 2.0 + st->clock_dy;
+        double clock_y = (h - keypad_h - clock_block_h) / 2.0 + st->clock_dy;
         lui_draw_text(cr, "Sans Bold 60", tbuf, clock_right, clock_y, 2, 1, 1, 1);
         lui_draw_text(cr, "Sans Semi-Bold 18", dbuf, clock_right, clock_y + th + 6, 2, 1, 1, 1);
 
@@ -283,6 +286,10 @@ void loginui_render(cairo_t *cr, const LoginUiState *st,
         cairo_restore(cr);
         if (st->pattern)
             loginui_pattern_render(cr, st->pattern, st->pattern_fallback, card_x, card_y + m.h + 16, m.w);
+        if (st->keypad) {
+            double keypad_w = fmin(w - 32, KEYPAD_W);
+            loginui_keypad_render(cr, st->keypad, (w - keypad_w) / 2.0, h - keypad_h + 6, keypad_w);
+        }
     }
 
     if (faded) {

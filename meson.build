@@ -18,6 +18,7 @@ loginui_deps = [
 
 loginui_sources = files(
   'src/image.c',
+  'src/access.c',
   'src/brand.c',
   'src/gpu.c',
   'src/channel.c',
@@ -83,6 +84,13 @@ gesture_test = executable('gesture-test',
   install: false,
 )
 test('gesture', gesture_test)
+
+access_test = executable('access-test',
+  'test/access_test.c',
+  dependencies: [loginui_dep],
+  install: false,
+)
+test('access', access_test)
 
 wakeup_test = executable('wakeup-test',
   'test/wakeup_test.c',

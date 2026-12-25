@@ -1,6 +1,7 @@
 #include "loginui.h"
 
 #include <stdlib.h>
+#include <unistd.h>
 #include <string.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
@@ -135,4 +136,15 @@ cairo_surface_t *loginui_load_image(const char *path, int max_w, int max_h) {
     cairo_surface_mark_dirty(s);
     g_object_unref(pb);
     return s;
+}
+
+const char *loginui_default_wallpaper(void) {
+    static const char *const paths[] = {
+        "/opt/local/share/backgrounds/singularity/default.png",
+        "/usr/local/share/backgrounds/singularity/default.png",
+        "/usr/share/backgrounds/singularity/default.png",
+    };
+    for (size_t i = 0; i < sizeof paths / sizeof *paths; i++)
+        if (access(paths[i], R_OK) == 0) return paths[i];
+    return NULL;
 }
