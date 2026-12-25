@@ -209,7 +209,7 @@ static PangoLayout *channel_layout(cairo_t *cr, double logo_size, const char *la
     if (pt < 8) pt = 8;
     PangoLayout *layout = pango_cairo_create_layout(cr);
     PangoFontDescription *fd = pango_font_description_new();
-    pango_font_description_set_family(fd, "Sans");
+    pango_font_description_set_family(fd, "Inter,Inter Variable,Sans");
     pango_font_description_set_weight(fd, PANGO_WEIGHT_SEMIBOLD);
     pango_font_description_set_size(fd, pt * PANGO_SCALE);
     pango_layout_set_font_description(layout, fd);

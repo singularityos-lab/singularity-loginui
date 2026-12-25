@@ -7,7 +7,7 @@
 static PangoFontDescription *lui_font(const char *desc) {
     PangoFontDescription *fd = pango_font_description_from_string(desc);
     if (!pango_font_description_get_family(fd))
-        pango_font_description_set_family(fd, "Sans");
+        pango_font_description_set_family(fd, "Inter,Inter Variable,Sans");
     return fd;
 }
 
