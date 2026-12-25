@@ -3,10 +3,13 @@
 
 #include <pango/pangocairo.h>
 #include <stdlib.h>
+#include <string.h>
 
+/* The interface font is Inter, also where "Sans" means another one. */
 static PangoFontDescription *lui_font(const char *desc) {
     PangoFontDescription *fd = pango_font_description_from_string(desc);
-    if (!pango_font_description_get_family(fd))
+    const char *family = pango_font_description_get_family(fd);
+    if (!family || !strcmp(family, "Sans"))
         pango_font_description_set_family(fd, "Inter,Inter Variable,Sans");
     return fd;
 }
