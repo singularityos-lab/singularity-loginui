@@ -206,7 +206,7 @@ static void layout(LoginUiKeypad *k, double x, double y, double w) {
         place_row(k, first, unit, inner_x, inner_w, ry, kh);
         ry += kh + GAP;
         first = k->n_keys;
-        push(k, KEY_ENTER, "Enter", 3);
+        push(k, KEY_ENTER, _("Enter"), 3);
         place_row(k, first, unit, inner_x, inner_w, ry, kh);
         return;
     }
@@ -217,7 +217,7 @@ static void layout(LoginUiKeypad *k, double x, double y, double w) {
         int li = 0;
         for (int r = 0; r < 3; r++) {
             first = k->n_keys;
-            if (r == 2) push(k, KEY_SHIFT, "Shift", 1.5);
+            if (r == 2) push(k, KEY_SHIFT, _("Shift"), 1.5);
             for (int c = 0; c < letter_row_len[r]; c++, li++) {
                 const char *t = k->letters[li][upper ? 1 : 0];
                 if (t[0]) push(k, KEY_CHAR, t, 1);
@@ -229,7 +229,7 @@ static void layout(LoginUiKeypad *k, double x, double y, double w) {
         first = k->n_keys;
         push(k, KEY_SYMBOLS, "?123", 1.5);
         push(k, KEY_SPACE, NULL, 7);
-        push(k, KEY_ENTER, "Enter", 1.5);
+        push(k, KEY_ENTER, _("Enter"), 1.5);
         place_row(k, first, unit, inner_x, inner_w, ry, kh);
         return;
     }
@@ -274,7 +274,7 @@ static void layout(LoginUiKeypad *k, double x, double y, double w) {
     first = k->n_keys;
     push(k, KEY_LETTERS, "ABC", 1.5);
     push(k, KEY_SPACE, NULL, 7);
-    push(k, KEY_ENTER, "Enter", 1.5);
+    push(k, KEY_ENTER, _("Enter"), 1.5);
     place_row(k, first, unit, inner_x, inner_w, ry, kh);
 }
 

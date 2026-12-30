@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: singularity-loginui\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/access.c:24
+msgid "Screen Reader"
+msgstr "Lector de pantalla"
+
+#: src/access.c:24
+msgid "Seeing"
+msgstr "Vista"
+
+#: src/access.c:25
+msgid "High Contrast"
+msgstr "Alto contraste"
+
+#: src/access.c:26
+msgid "Large Text"
+msgstr "Texto grande"
+
+#: src/access.c:27
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/access.c:28
+msgid "Invert Colors"
+msgstr "Invertir colores"
+
+#: src/access.c:29
+msgid "Reduce Motion"
+msgstr "Reducir movimiento"
+
+#: src/access.c:30
+msgid "Screen Keyboard"
+msgstr "Teclado en pantalla"
+
+#: src/access.c:30
+msgid "Typing"
+msgstr "Escritura"
+
+#: src/access.c:31
+msgid "Sticky Keys"
+msgstr "Teclas adhesivas"
+
+#: src/access.c:32
+msgid "Slow Keys"
+msgstr "Teclas lentas"
+
+#: src/access.c:33
+msgid "Bounce Keys"
+msgstr "Rechazo de teclas"
+
+#: src/access.c:34
+msgid "Mouse Keys"
+msgstr "Teclas del ratón"
+
+#: src/access.c:34
+msgid "Pointing"
+msgstr "Puntero"
+
+#: src/access.c:35
+msgid "Hover Click"
+msgstr "Clic al detenerse"
+
+#: src/access.c:257
+#, c-format
+msgid "%s, on"
+msgstr "%s, activado"
+
+#: src/access.c:257
+#, c-format
+msgid "%s, off"
+msgstr "%s, desactivado"
+
+#: src/access.c:264
+msgid "Screen Reader, off"
+msgstr "Lector de pantalla, desactivado"
+
+#: src/access.c:405
+msgid "Accessibility options. Use the arrow keys to move and Space to switch."
+msgstr "Opciones de accesibilidad. Usa las flechas para moverte y Espacio para activar o desactivar."
+
+#: src/gpu.c:71
+msgid "The NVIDIA graphics card has encountered an error while starting, so this computer uses its other graphics card. For more details, check Logs."
+msgstr "La tarjeta gráfica NVIDIA ha tenido un error al iniciarse, así que este equipo usa la otra tarjeta gráfica. Para más detalles, consulta Registros."
+
+#: src/gpu.c:72
+msgid "The NVIDIA graphics card has encountered an error while starting, so graphics acceleration has been disabled. For more details, check Logs."
+msgstr "La tarjeta gráfica NVIDIA ha tenido un error al iniciarse, así que se ha desactivado la aceleración gráfica. Para más detalles, consulta Registros."
+
+#: src/gpu.c:73
+msgid "This NVIDIA graphics card predates the GeForce 16 and RTX series and cannot start, so graphics acceleration has been disabled."
+msgstr "Esta tarjeta gráfica NVIDIA es anterior a las series GeForce 16 y RTX y no puede iniciarse, así que se ha desactivado la aceleración gráfica."
+
+#: src/keypad.c:209 src/keypad.c:232 src/keypad.c:277
+msgid "Enter"
+msgstr "Intro"
+
+#: src/keypad.c:220
+msgid "Shift"
+msgstr "Mayús"
+
+#: src/render.c:63
+msgid "Password"
+msgstr "Contraseña"
+
+#: src/render.c:154
+msgid "Swipe up to unlock"
+msgstr "Desliza hacia arriba para desbloquear"

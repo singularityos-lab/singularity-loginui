@@ -21,18 +21,18 @@ static const struct {
     const char *label;
     const char *section;
 } options[LOGINUI_ACCESS_COUNT] = {
-    [LOGINUI_ACCESS_READER] = { "screen-reader", "Screen Reader", "Seeing" },
-    [LOGINUI_ACCESS_CONTRAST] = { "high-contrast", "High Contrast", NULL },
-    [LOGINUI_ACCESS_TEXT] = { "large-text", "Large Text", NULL },
-    [LOGINUI_ACCESS_ZOOM] = { "zoom", "Zoom", NULL },
-    [LOGINUI_ACCESS_INVERT] = { "invert-colors", "Invert Colors", NULL },
-    [LOGINUI_ACCESS_MOTION] = { "reduce-motion", "Reduce Motion", NULL },
-    [LOGINUI_ACCESS_KEYBOARD] = { "screen-keyboard", "Screen Keyboard", "Typing" },
-    [LOGINUI_ACCESS_STICKY] = { "sticky-keys", "Sticky Keys", NULL },
-    [LOGINUI_ACCESS_SLOW] = { "slow-keys", "Slow Keys", NULL },
-    [LOGINUI_ACCESS_BOUNCE] = { "bounce-keys", "Bounce Keys", NULL },
-    [LOGINUI_ACCESS_MOUSE] = { "mouse-keys", "Mouse Keys", "Pointing" },
-    [LOGINUI_ACCESS_DWELL] = { "hover-click", "Hover Click", NULL },
+    [LOGINUI_ACCESS_READER] = { "screen-reader", N_("Screen Reader"), N_("Seeing") },
+    [LOGINUI_ACCESS_CONTRAST] = { "high-contrast", N_("High Contrast"), NULL },
+    [LOGINUI_ACCESS_TEXT] = { "large-text", N_("Large Text"), NULL },
+    [LOGINUI_ACCESS_ZOOM] = { "zoom", N_("Zoom"), NULL },
+    [LOGINUI_ACCESS_INVERT] = { "invert-colors", N_("Invert Colors"), NULL },
+    [LOGINUI_ACCESS_MOTION] = { "reduce-motion", N_("Reduce Motion"), NULL },
+    [LOGINUI_ACCESS_KEYBOARD] = { "screen-keyboard", N_("Screen Keyboard"), N_("Typing") },
+    [LOGINUI_ACCESS_STICKY] = { "sticky-keys", N_("Sticky Keys"), NULL },
+    [LOGINUI_ACCESS_SLOW] = { "slow-keys", N_("Slow Keys"), NULL },
+    [LOGINUI_ACCESS_BOUNCE] = { "bounce-keys", N_("Bounce Keys"), NULL },
+    [LOGINUI_ACCESS_MOUSE] = { "mouse-keys", N_("Mouse Keys"), N_("Pointing") },
+    [LOGINUI_ACCESS_DWELL] = { "hover-click", N_("Hover Click"), NULL },
 };
 
 static bool high_contrast;
@@ -254,14 +254,14 @@ void loginui_access_say(const LoginUiAccess *a, const char *text) {
 
 void loginui_access_say_option(const LoginUiAccess *a, int option) {
     if (option < 0 || option >= LOGINUI_ACCESS_COUNT) return;
-    char *text = g_strdup_printf("%s, %s", options[option].label, a->on[option] ? "on" : "off");
+    char *text = g_strdup_printf(a->on[option] ? _("%s, on") : _("%s, off"), _(options[option].label));
     loginui_access_say(a, text);
     g_free(text);
 }
 
 bool loginui_access_toggle(LoginUiAccess *a, int option) {
     if (option < 0 || option >= LOGINUI_ACCESS_COUNT) return false;
-    if (option == LOGINUI_ACCESS_READER && a->on[option]) loginui_access_say(a, "Screen Reader, off");
+    if (option == LOGINUI_ACCESS_READER && a->on[option]) loginui_access_say(a, _("Screen Reader, off"));
     a->on[option] = !a->on[option];
     publish(a);
     loginui_access_say_option(a, option);
@@ -339,7 +339,7 @@ static void render_column(cairo_t *cr, LoginUiAccess *a, int from, int to, doubl
     const LoginUiStyle *s = loginui_style();
     for (int i = from; i < to; i++) {
         if (options[i].section) {
-            lui_draw_fit(cr, "Sans Semi-Bold 10", options[i].section, x + 12, y + HEAD_H / 2.0 + 3, w - 24, s->dim);
+            lui_draw_fit(cr, "Sans Semi-Bold 10", _(options[i].section), x + 12, y + HEAD_H / 2.0 + 3, w - 24, s->dim);
             y += HEAD_H;
         }
         a->row[i] = (LoginUiRect){ x, y, w, ROW_H };
@@ -349,7 +349,7 @@ static void render_column(cairo_t *cr, LoginUiAccess *a, int from, int to, doubl
             cairo_fill(cr);
             loginui_access_focus_ring(cr, x + 3, y + 4, w - 6, ROW_H - 8, 6);
         }
-        lui_draw_fit(cr, "Sans 12", options[i].label, x + 12, y + ROW_H / 2.0, w - 36 - SWITCH_W, s->text);
+        lui_draw_fit(cr, "Sans 12", _(options[i].label), x + 12, y + ROW_H / 2.0, w - 36 - SWITCH_W, s->text);
         draw_switch(cr, x + w - 12 - SWITCH_W, y + (ROW_H - SWITCH_H) / 2.0, a->on[i]);
         y += ROW_H;
     }
@@ -402,7 +402,7 @@ void loginui_access_open(LoginUiAccess *a, bool open, bool from_keyboard) {
     a->open = open;
     a->focus = open && from_keyboard ? 0 : -1;
     if (!open) return;
-    loginui_access_say(a, "Accessibility options. Use the arrow keys to move and Space to switch.");
+    loginui_access_say(a, _("Accessibility options. Use the arrow keys to move and Space to switch."));
 }
 
 int loginui_access_shortcut(uint32_t sym, bool logo, bool alt) {

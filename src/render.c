@@ -60,7 +60,7 @@ static void draw_avatar(cairo_t *cr, cairo_surface_t *img, double x, double y, d
 
 static const char *field_hint(const LoginUiState *st) {
     if (st->auth_hint) return st->auth_hint;
-    return st->auth_label ? st->auth_label : "Password";
+    return st->auth_label ? st->auth_label : _("Password");
 }
 
 static void draw_field(cairo_t *cr, const LoginUiState *st, double x, double y, double w, double h) {
@@ -151,7 +151,7 @@ static void draw_swipe_hint(cairo_t *cr, double w, double h, double alpha) {
     cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
     cairo_set_line_join(cr, CAIRO_LINE_JOIN_ROUND);
     cairo_stroke(cr);
-    lui_draw_text(cr, "Sans 13", "Swipe up to unlock", cx, cy + 16, 1, 0.92, 0.92, 0.94);
+    lui_draw_text(cr, "Sans 13", _("Swipe up to unlock"), cx, cy + 16, 1, 0.92, 0.92, 0.94);
     cairo_pop_group_to_source(cr);
     cairo_paint_with_alpha(cr, alpha > 1.0 ? 1.0 : alpha);
     cairo_restore(cr);

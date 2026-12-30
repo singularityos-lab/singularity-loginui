@@ -4,6 +4,7 @@ project('singularity-loginui', 'c',
 )
 
 pkgconfig = import('pkgconfig')
+i18n = import('i18n')
 cc = meson.get_compiler('c')
 
 loginui_deps = [
@@ -29,6 +30,7 @@ loginui_sources = files(
   'src/caret.c',
   'src/widget.c',
   'src/keypad.c',
+  'src/language.c',
   'src/pattern.c',
   'src/gesture.c',
   'src/wakeup.c',
@@ -38,6 +40,10 @@ loginui_lib = static_library('loginui',
   loginui_sources,
   dependencies: loginui_deps,
   include_directories: include_directories('.', 'src'),
+  c_args: [
+    '-DLOGINUI_DOMAIN="singularity-loginui"',
+    '-DLOGINUI_LOCALEDIR="@0@"'.format(get_option('prefix') / get_option('localedir')),
+  ],
   install: true,
 )
 
@@ -98,3 +104,5 @@ wakeup_test = executable('wakeup-test',
   install: false,
 )
 test('wakeup', wakeup_test)
+
+subdir('po')

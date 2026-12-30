@@ -6,6 +6,9 @@
 
 #include "loginui.h"
 
+#define _(text) lui_text(text)
+#define N_(text) (text)
+
 void lui_draw_text(cairo_t *cr, const char *desc, const char *text,
                    double x, double y, int align, double r, double g, double b);
 void lui_draw_color(cairo_t *cr, const char *desc, const char *text,
@@ -21,6 +24,7 @@ void lui_draw_fit(cairo_t *cr, const char *desc, const char *text,
                   double x, double middle, double width, LoginUiColor color);
 void lui_caret_hide(void);
 bool lui_caret_show(int dots);
+const char *lui_text(const char *text);
 bool lui_high_contrast(void);
 bool lui_access_reduced_motion(void);
 

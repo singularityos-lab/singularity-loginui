@@ -1,0 +1,4 @@
+src/access.c
+src/gpu.c
+src/keypad.c
+src/render.c

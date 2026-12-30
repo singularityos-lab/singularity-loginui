@@ -6,7 +6,7 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "loginui.h"
+#include "internal.h"
 
 static unsigned long read_hex(const char *dir, const char *name) {
     char path[512], buf[32] = "";
@@ -68,7 +68,7 @@ const char *loginui_gpu_notice(const char *sysfs) {
     }
     closedir(d);
     if (!broken) return NULL;
-    if (other_works) return "The NVIDIA graphics card has encountered an error while starting, so this computer uses its other graphics card. For more details, check Logs.";
-    if (broken_modern) return "The NVIDIA graphics card has encountered an error while starting, so graphics acceleration has been disabled. For more details, check Logs.";
-    return "This NVIDIA graphics card predates the GeForce 16 and RTX series and cannot start, so graphics acceleration has been disabled.";
+    if (other_works) return _("The NVIDIA graphics card has encountered an error while starting, so this computer uses its other graphics card. For more details, check Logs.");
+    if (broken_modern) return _("The NVIDIA graphics card has encountered an error while starting, so graphics acceleration has been disabled. For more details, check Logs.");
+    return _("This NVIDIA graphics card predates the GeForce 16 and RTX series and cannot start, so graphics acceleration has been disabled.");
 }
